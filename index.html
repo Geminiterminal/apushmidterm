@@ -530,6 +530,12 @@
   <!-- ===================================================================== -->
   <section id="view-results" class="relative z-10 hidden flex-1 flex-col items-center justify-start p-4 sm:p-8">
     <div class="w-full max-w-4xl animate-pop">
+      <!-- Exit to setup (top-left) -->
+      <div class="flex justify-start mb-3">
+        <button id="btn-results-exit" type="button" class="shrink-0 whitespace-nowrap bg-white/15 hover:bg-white/25 text-white text-xs sm:text-sm font-bold px-3 py-2 rounded-lg transition border border-white/15" title="Return to Setup">
+          ← Exit
+        </button>
+      </div>
       <!-- Podium Header Card -->
       <div class="bg-white text-gray-900 rounded-2xl shadow-2xl border-b-8 border-gray-200 p-6 sm:p-8 text-center mb-6">
         <div id="results-trophy" class="text-6xl mb-2">🏆</div>
@@ -572,9 +578,6 @@
           </button>
           <button id="btn-play-again" type="button" class="btn-3d btn-green px-6 py-3 rounded-xl text-white font-extrabold text-sm sm:text-base">
             ▶ Play Again
-          </button>
-          <button id="btn-load-new" type="button" class="btn-3d btn-purple px-6 py-3 rounded-xl text-white font-extrabold text-sm sm:text-base">
-            📂 Load New CSV / Settings
           </button>
         </div>
       </div>
@@ -4859,7 +4862,10 @@
     document.getElementById('btn-next').addEventListener('click', nextQuestion);
 
     document.getElementById('btn-play-again').addEventListener('click', () => startGame());
-    document.getElementById('btn-load-new').addEventListener('click', () => showView('setup'));
+    document.getElementById('btn-results-exit').addEventListener('click', () => {
+      showView('setup');
+      updateMissedUI();
+    });
     document.getElementById('btn-retry-missed').addEventListener('click', () => openReview('results'));
 
     document.getElementById('btn-toggle-review').addEventListener('click', () => {
